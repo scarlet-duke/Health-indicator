@@ -1,16 +1,16 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
+using Unity.Burst.CompilerServices;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class HealthNumber : MonoBehaviour
+public class Health : MonoBehaviour
 {
-    [SerializeField] private TMP_Text _text;
     [SerializeField] private int _maxHealth = 100;
     [SerializeField] private int _health;
 
+    public event Action<int> HealthChange;
     public event Action GameOver;
     private bool _canTakeDamage = true;
     private float _invincibilityFrames = 1f;
@@ -18,7 +18,6 @@ public class HealthNumber : MonoBehaviour
     private void Start()
     {
         _health = _maxHealth;
-        _text.text = _health + "/" + _maxHealth;
     }
 
     public void TakeDamage(int damage)
@@ -37,7 +36,7 @@ public class HealthNumber : MonoBehaviour
                 _health = 0;
             }
 
-            _text.text = _health + "/" + _maxHealth;
+            HealthChange?.Invoke(_health);
             _canTakeDamage = false;
             StartCoroutine(DelayBeforeTakingDamage());
         }
@@ -57,7 +56,7 @@ public class HealthNumber : MonoBehaviour
             _health = _maxHealth;
         }
 
-        _text.text = _health + "/" + _maxHealth;
+        HealthChange?.Invoke(_health);
     }
 
     private IEnumerator DelayBeforeTakingDamage()

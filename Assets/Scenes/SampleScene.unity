@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 47277008}
   - component: {fileID: 47277007}
   - component: {fileID: 47277006}
+  - component: {fileID: 47277010}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -229,6 +230,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &47277010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47277005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d9642b890ee8c24297114512102b1a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _maxHealth: 100
+  _health: 0
 --- !u!1 &139819940
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,32 +327,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1085445674}
+      - m_Target: {fileID: 47277010}
         m_TargetAssemblyTypeName: Health, Assembly-CSharp
-        m_MethodName: TakeDamage
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 10
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 591104084}
-        m_TargetAssemblyTypeName: HealthNumber, Assembly-CSharp
-        m_MethodName: TakeDamage
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 10
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1554473163}
-        m_TargetAssemblyTypeName: HealthSmoothSlider, Assembly-CSharp
         m_MethodName: TakeDamage
         m_Mode: 3
         m_Arguments:
@@ -676,8 +667,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _text: {fileID: 591104085}
+  _health: {fileID: 47277010}
   _maxHealth: 100
-  _health: 0
 --- !u!114 &591104085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -828,7 +819,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _slider: {fileID: 1085445675}
   _maxHealth: 100
-  _health: 0
+  _health: {fileID: 47277010}
 --- !u!114 &1085445675
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1210,7 +1201,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _slider: {fileID: 1554473164}
   _maxHealth: 100
-  _health: 0
+  _health: {fileID: 47277010}
 --- !u!114 &1554473164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1629,32 +1620,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1085445674}
+      - m_Target: {fileID: 47277010}
         m_TargetAssemblyTypeName: Health, Assembly-CSharp
-        m_MethodName: Heal
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 5
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 591104084}
-        m_TargetAssemblyTypeName: HealthNumber, Assembly-CSharp
-        m_MethodName: Heal
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 5
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1554473163}
-        m_TargetAssemblyTypeName: HealthSmoothSlider, Assembly-CSharp
         m_MethodName: Heal
         m_Mode: 3
         m_Arguments:
